@@ -1,0 +1,1 @@
+{"scope":"实现 https://www.rfc-editor.org/rfc/rfc8018 中的 PBKDF2-HMAC-SHA256，单次请求按 HMAC 调用次数限制工作量，支持可选预期值核对，释放后拒绝调用。使用实验性纯 K 后端，未接入外部审计后端。未验证时序或物理擦除，测试轮数只用于向量比对。","domain":"空密码和含零字节密码、四档迭代次数、七种跨块长度和五档预算，以 hashlib.pbkdf2_hmac 固定值核对输出、错误类别与释放状态。另测 RFC 7914 第 11 节向量、4096 次迭代、单字节替换、失败与独立重放。","mutant":["blocks > key.budget / rounds","blocks >= key.budget / rounds"]}
