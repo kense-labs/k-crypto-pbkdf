@@ -9,5 +9,9 @@ fn main() {
     assert(crypto_pbkdf::init(key, "unknown", "other", 1) == 1 && crypto_pbkdf::stretch_checked(key, "salt", 1, want, out) == 0 && out[1..] == want);
     crypto_pbkdf::release(key); assert(crypto_pbkdf::stretch_key(key, "salt", 1, 32, out) == 2 && out.len == 65);
     assert(crypto_pbkdf::init(key, "PBKDF2-HMAC-SHA256", "password", 4096) == 0 && crypto_pbkdf::stretch_key(key, "salt", 4096, 32, out) == 0 && out[65..] == "\xc5\xe4\x78\xd5\x92\x88\xc8\x41\xaa\x53\x0d\xb6\x84\x5c\x4c\x8d\x96\x28\x93\xa0\x01\xce\x4e\x11\xa4\x96\x38\x73\xaa\x98\x13\x4a");
+    var pw65: u8[65] = [65; 65]; var salt60: u8[60] = [66; 60]; var salt56: u8[56] = [67; 56];
+    var k2 = crypto_pbkdf::Key { .. }; var o2 = str("");
+    assert(crypto_pbkdf::init(k2, "PBKDF2-HMAC-SHA256", pw65[..], 4) == 0);
+    assert(crypto_pbkdf::stretch_key(k2, salt60[..], 1, 32, o2) == 0 && crypto_pbkdf::stretch_key(k2, salt56[..], 1, 32, o2) == 0 && o2.len == 64);
     print("E2E OK");
 }

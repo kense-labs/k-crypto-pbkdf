@@ -1,6 +1,6 @@
 package {
     name = "crypto_pbkdf"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0330 K 传统密钥派生 (数据格式与安全 / 密码服务)"
